@@ -1,199 +1,99 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Finders Keepers Market · Emotional Time Travel for Your Home</title>
-  <meta name="description" content="Finders Keepers Market — upcycled vintage furniture, original sculpture, and one-of-a-kind finds. Reclaimed & reimagined pieces for your home. Bay Area, CA. Emotional time travel for your space." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Jost:wght@300;400;500&family=Dancing+Script:wght@600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="fk-styles.css" />
-  <style>
-    .hero { display: grid; grid-template-columns: 1fr 2fr; min-height: 100vh; padding-top: 70px; }
-    .hero-left { display: flex; flex-direction: column; justify-content: center; padding: 4rem 3rem; background: var(--linen); border-right: 1px solid var(--border); }
-    .hero-eyebrow { display: flex; align-items: center; gap: 0.75rem; font-size: 0.64rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--sage); margin-bottom: 1.5rem; }
-    .hero-eyebrow::before { content: ''; width: 24px; height: 1px; background: var(--sage-light); }
-    .hero-title { font-family: 'Playfair Display', serif; font-size: clamp(1.9rem, 3vw, 2.8rem); line-height: 1.08; margin-bottom: 1.5rem; }
-    .hero-title em { font-style: italic; color: var(--sage-light); }
-    .hero-title .blush { color: var(--blush); }
-    .hero-body { color: var(--muted); line-height: 1.9; font-size: 0.93rem; margin-bottom: 2rem; max-width: 340px; }
-    .hero-divider { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.5rem; max-width: 160px; }
-    .hero-divider-line { width: 40px; height: 1px; background: var(--blush); opacity: 0.5; }
-    .hero-divider-gem { width: 5px; height: 5px; background: var(--blush); transform: rotate(45deg); opacity: 0.7; flex-shrink: 0; }
-    .hero-tagline { font-family: 'Dancing Script', cursive; font-size: 1.25rem; color: var(--sage); margin-bottom: 2rem; }
-    .hero-scene-link { display: inline-flex; align-items: center; gap: 0.6rem; font-size: 0.64rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sage-mid); border: 1px solid var(--border-sage); padding: 0.5rem 1rem; text-decoration: none; transition: all 0.2s; }
-    .hero-scene-link:hover { background: var(--sage-faint); border-color: var(--sage); }
-    .hero-scene-link .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--sage); animation: pulse-sm 2s ease-in-out infinite; flex-shrink: 0; }
-    @keyframes pulse-sm { 0%,100%{opacity:1;} 50%{opacity:0.4;} }
-    .hero-right { position: relative; overflow: hidden; background: var(--warm); }
-    .scene-img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; position: absolute; inset: 0; }
-    .scene-placeholder { width: 100%; height: 100%; min-height: 600px; background: linear-gradient(160deg,#C4B895 0%,#B0A07A 45%,#A09060 100%); display: flex; align-items: center; justify-content: center; font-family:'Playfair Display',serif; font-style:italic; color:rgba(100,80,40,0.3); }
-    .scene-fade { position: absolute; top: 0; left: 0; bottom: 0; width: 120px; background: linear-gradient(to right, var(--linen), transparent); pointer-events: none; z-index: 5; }
-    .scene-month-tag { position: absolute; top: 1.25rem; right: 1.25rem; z-index: 10; background: rgba(74,107,88,0.85); backdrop-filter: blur(4px); color: #fff; font-size: 0.6rem; letter-spacing: 0.18em; text-transform: uppercase; padding: 0.35rem 0.85rem; }
-    .about-strip { background: var(--sage-light); padding: 5rem 3rem; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; border-top: 4px solid rgba(201,107,107,0.3); }
-    .about-label { font-size: 0.62rem; letter-spacing: 0.28em; text-transform: uppercase; color: rgba(255,255,255,0.65); margin-bottom: 0.85rem; }
-    .about-title { font-family: 'Playfair Display', serif; font-size: 2.2rem; color: var(--ink); line-height: 1.1; margin-bottom: 1.25rem; }
-    .about-title em { font-style: italic; color: #fff; text-shadow: 0 1px 8px rgba(107,143,122,0.3); }
-    .about-body { color: rgba(30,26,22,0.7); line-height: 1.9; font-size: 0.93rem; }
-    .about-body p+p { margin-top: 0.9rem; }
-    .about-stats { display: flex; flex-direction: column; gap: 1.5rem; }
-    .about-stat { border-left: 2px solid rgba(255,255,255,0.5); padding-left: 1.1rem; }
-    .about-stat-num { font-family: 'Playfair Display', serif; font-size: 2.2rem; color: #fff; }
-    .about-stat-label { font-size: 0.72rem; color: rgba(255,255,255,0.55); letter-spacing: 0.1em; text-transform: uppercase; }
-    @media (max-width: 1000px) {
-      .hero { grid-template-columns: 1fr; min-height: auto; }
-      .hero-left { padding: 3rem 1.5rem; }
-      .hero-right { min-height: 55vw; }
-      .about-strip { grid-template-columns: 1fr; gap: 2.5rem; padding: 3.5rem 1.5rem; }
-    }
-  
-    @media (max-width: 768px) {
-      .scene-tooltip, .tooltip {
-        position: absolute !important;
-        left: 0 !important; right: 0 !important;
-        top: auto !important; bottom: 0 !important;
-        width: 100% !important;
-        transform: none !important;
-        border-left: none; border-right: none; border-bottom: none;
-        border-radius: 0;
-      }
-      .scene-tooltip.visible, .tooltip.visible {
-        transform: none !important;
-      }
-    }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Finders Keepers Market · Back Soon</title>
+<meta name="description" content="Finders Keepers Market is taking a short pause. Upcycled vintage furniture, original sculpture and one-of-a-kind finds. Bay Area, CA." />
+<link rel="icon" href="assets/fk-logo.png" />
+
+<meta property="og:title" content="Finders Keepers Market · Back Soon" />
+<meta property="og:description" content="We're rearranging the furniture. Back soon." />
+<meta property="og:url" content="https://finderskeepers.market/" />
+<meta property="og:image" content="https://finderskeepers.market/assets/stall.jpg" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400&family=Jost:wght@300;400&display=swap" rel="stylesheet" />
+
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --cream:#e4ded2;
+    --sage-deep:#6d8073;
+    --blush:#c09684;
+    --ink:#2b2a26;
+    --muted:#6a655c;
+  }
+  html{-webkit-text-size-adjust:100%}
+  body{
+    font-family:'Jost',system-ui,sans-serif;font-weight:300;
+    color:var(--ink);background:var(--cream);
+  }
+
+  .wrap{display:grid;grid-template-columns:1fr 1fr;min-height:100vh;min-height:100svh}
+
+  .shot{position:relative;background:#cfc7ba;overflow:hidden}
+  .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:52% 42%}
+
+  .panel{display:flex;align-items:center;justify-content:center;padding:3rem 1.75rem}
+  .inner{width:100%;max-width:400px}
+
+  .logo{width:clamp(170px,52%,210px);height:auto;display:block;margin-bottom:2.2rem}
+
+  h1{
+    font-family:'Playfair Display',Georgia,serif;font-weight:400;
+    font-size:clamp(2.1rem,4.4vw,2.9rem);line-height:1.08;letter-spacing:-.015em;
+    margin-bottom:1.1rem;
+  }
+  h1 em{font-style:italic;color:var(--sage-deep)}
+
+  p{font-size:1rem;line-height:1.85;color:var(--muted);margin-bottom:2.2rem}
+
+  .links{display:flex;flex-wrap:wrap;gap:.6rem 1.6rem}
+  .links a{
+    font-size:.8rem;letter-spacing:.1em;color:var(--ink);text-decoration:none;
+    border-bottom:1px solid var(--blush);padding-bottom:2px;transition:color .2s,border-color .2s;
+  }
+  .links a:hover{color:var(--sage-deep);border-color:var(--sage-deep)}
+
+  @media (max-width:900px){
+    .wrap{grid-template-columns:1fr;min-height:0}
+    .shot{height:40vh;min-height:250px}
+    .shot img{object-position:52% 38%}
+    .panel{padding:2.75rem 1.6rem 3.5rem}
+    .inner{max-width:none}
+    .logo{width:190px;margin-bottom:1.8rem}
+  }
+  @media (min-width:901px) and (max-height:760px){
+    .logo{width:clamp(150px,44%,180px);margin-bottom:1.5rem}
+    h1{font-size:clamp(1.9rem,3.8vw,2.4rem)}
+    p{margin-bottom:1.7rem}
+  }
+</style>
 </head>
 <body>
-<nav>
-  <a href="/" class="nav-logo">
-    <img src="images/fk-logo.png" alt="Finders Keepers Market" onerror="this.outerHTML='<div class=nav-logo-fallback>Finders Keepers Market<span>finderskeepers.market</span></div>'" />
-  </a>
-  <div class="nav-links">
-    <a href="shop-a-room/">Shop a Room</a>
-    <a href="furniture/">Furniture</a>
-    <a href="kindnessgrace/">Kindness Grace</a>
-    <a href="workshops/">Workshops</a>
-    <a href="keepers-closet/">Keepers Closet</a>
-    <a href="https://www.instagram.com/finders.keepers.market/" target="_blank" rel="noopener">Instagram</a>
-    <a href="mailto:angelahaythorpe@gmail.com" class="nav-cta">Contact</a>
+
+<div class="wrap">
+
+  <div class="shot">
+    <img src="assets/stall.jpg"
+         alt="A Finders Keepers market stall — a mustard velvet armchair and a vintage record player against a brick wall, with a hand-sculpted dinosaur mounted above." />
   </div>
-</nav>
-<section class="hero">
-  <div class="hero-left">
-    <p class="hero-eyebrow">1940s–2000s · Bay Area, CA · finderskeepers.market</p>
-    <h1 class="hero-title">Emotional time travel<br>for your home.</h1>
-    <p class="hero-body">Every piece at Finders Keepers is a portal. A 1960s TV becomes the Cheers bar. A childhood toy becomes a conversation piece. We find the things that shaped you and give them a second life worth keeping.</p>
-    <div class="hero-divider"><div class="hero-divider-line"></div><div class="hero-divider-gem"></div><div class="hero-divider-line"></div></div>
-    <p class="hero-tagline">Handpicked. Handmade. Yours.</p>
-    <a href="shop-a-room/" class="hero-scene-link" id="scene-label"><span class="dot"></span><span id="scene-label-text">This month's scene — hover to explore</span></a>
-  </div>
-  <div class="hero-right" id="hero-scene">
-    <div class="scene-placeholder" id="scene-placeholder">Loading scene…</div>
-    <div class="scene-fade"></div>
-    <div class="scene-month-tag" id="scene-month-tag">This Month</div>
-    <div class="scene-tooltip" id="scene-tooltip">
-      <div class="tt-name" id="tt-name"></div>
-      <div class="tt-desc" id="tt-desc"></div>
-      <div class="tt-price" id="tt-price"></div>
-      <a class="tt-btn" id="tt-btn" href="#">Inquire About This Piece</a>
+
+  <main class="panel">
+    <div class="inner">
+      <img class="logo" src="assets/fk-logo.png" alt="Finders Keepers Market" />
+      <h1>We&rsquo;re rearranging<br><em>the furniture.</em></h1>
+      <p>Finders Keepers is taking a short pause. Come back soon and find something worth keeping.</p>
+      <div class="links">
+        <a href="https://www.instagram.com/finders.keepers.market/" target="_blank" rel="noopener">Instagram</a>
+        <a href="mailto:angelahaythorpe@gmail.com">Email us</a>
+      </div>
     </div>
-  </div>
-</section>
-<div class="sections-bar">
-  <a href="shop-a-room/" class="section-link"><div class="section-icon">🛋️</div><div class="section-name">Shop a Room</div><div class="section-desc">Monthly curated scenes — explore every piece</div><div class="section-arrow">Explore →</div></a>
-  <a href="furniture/" class="section-link"><div class="section-icon">🪑</div><div class="section-name">Furniture</div><div class="section-desc">Handcrafted & reimagined pieces for your home</div><div class="section-arrow">Browse →</div></a>
-  <a href="kindnessgrace/" class="section-link"><div class="section-icon">🎨</div><div class="section-name">Kindness Grace</div><div class="section-desc">Original sculpture by Kindness Grace</div><div class="section-arrow">View →</div></a>
-  <a href="workshops/" class="section-link"><div class="section-icon">✦</div><div class="section-name">Workshops</div><div class="section-desc">Learn paper mache sculpting from Kindness Grace</div><div class="section-arrow">Book →</div></a>
-  <a href="keepers-closet/" class="section-link"><div class="section-icon">👜</div><div class="section-name">Keepers Closet</div><div class="section-desc">Curated vintage & retro finds by Kindness Grace</div><div class="section-arrow">Shop →</div></a>
+  </main>
+
 </div>
-<section class="about-strip">
-  <div>
-    <p class="about-label">Our Story</p>
-    <h2 class="about-title">We are not selling furniture.<br>We are selling emotional <em>time travel</em>.</h2>
-    <div class="about-body">
-      <p>Finders Keepers Market was born from a love of objects that carry memory. A 1959 Zenith TV reimagined as a fish tank. A 1960s console reimagined as a fully stocked bar — complete with the original Breuner's receipt still in the drawer.</p>
-      <p>We are a Bay Area family of makers, finders, and artists. Every piece is one of a kind. Every piece has a story. Come find something worth keeping.</p>
-    </div>
-  </div>
-  <div class="about-stats">
-    <div class="about-stat"><div class="about-stat-num">100%</div><div class="about-stat-label">Original & one of a kind</div></div>
-    <div class="about-stat"><div class="about-stat-num">2</div><div class="about-stat-label">Artists — Momma Ange & Kindness Grace</div></div>
-    <div class="about-stat"><div class="about-stat-num">∞</div><div class="about-stat-label">Stories worth keeping</div></div>
-  </div>
-</section>
-<footer>
-  <span>© Finders Keepers Market. All rights reserved.</span>
-  <span>finderskeepers.market</span>
-  <a href="https://www.instagram.com/finders.keepers.market/" target="_blank" rel="noopener">@finders.keepers.market</a>
-  <a href="mailto:angelahaythorpe@gmail.com">angelahaythorpe@gmail.com</a>
-</footer>
-<script>
 
-function positionTooltip(tooltip, hs, container) {
-  const isMobile = window.innerWidth < 768;
-  if (isMobile) {
-    // On mobile: pin to bottom of scene, full width
-    tooltip.style.left = '0';
-    tooltip.style.right = '0';
-    tooltip.style.top = 'auto';
-    tooltip.style.bottom = '0';
-    tooltip.style.width = '100%';
-    tooltip.style.position = 'absolute';
-  } else {
-    tooltip.style.width = '230px';
-    tooltip.style.bottom = '';
-    tooltip.style.right = '';
-    const sr = container.getBoundingClientRect();
-    const hr = hs.getBoundingClientRect();
-    let left = hr.left - sr.left + 44;
-    let top = hr.top - sr.top - 60;
-    // Flip left if too close to right edge
-    if (left + 240 > sr.width) left = hr.left - sr.left - 254;
-    // Clamp left so never off left edge
-    if (left < 8) left = 8;
-    // Flip down if too close to top
-    if (top < 8) top = hr.top - sr.top + 44;
-    // Clamp bottom
-    if (top + 220 > sr.height) top = sr.height - 230;
-    tooltip.style.left = left + 'px';
-    tooltip.style.top = top + 'px';
-  }
-  tooltip.classList.add('visible');
-}
-
-const DATA_URL='https://finderskeepers.market/art-data.json';
-async function loadScene(){try{const r=await fetch(DATA_URL);const data=await r.json();const scene=(data.scenes||[]).find(s=>s.current);if(!scene)return;renderScene(scene);}catch(e){}}
-function renderScene(scene){
-  const container=document.getElementById('hero-scene');
-  const placeholder=document.getElementById('scene-placeholder');
-  document.getElementById('scene-month-tag').textContent=scene.month||'This Month';
-  document.getElementById('scene-label-text').textContent=`${scene.title} — hover to explore`;
-  if(scene.image){const img=document.createElement('img');img.className='scene-img';img.src=`https://finderskeepers.market/${scene.image}`;img.alt=scene.title;img.onerror=()=>img.remove();container.insertBefore(img,placeholder);placeholder.style.display='none';}
-  const tooltip=document.getElementById('scene-tooltip');let activeId=null;
-  (scene.items||[]).forEach(item=>{
-    const hs=document.createElement('div');hs.className='hotspot';hs.style.left=item.x+'%';hs.style.top=item.y+'%';hs.dataset.id=item.id;
-    hs.innerHTML='<div class="hotspot-ring"><div class="hotspot-dot"></div></div>';
-    container.insertBefore(hs,tooltip);
-    const show=()=>{
-      document.querySelectorAll('#hero-scene .hotspot').forEach(h=>h.classList.remove('active'));
-      hs.classList.add('active');activeId=item.id;
-      document.getElementById('tt-name').textContent=item.name;
-      document.getElementById('tt-desc').textContent=item.desc;
-      const p=document.getElementById('tt-price');p.textContent=item.price?`$${item.price.toLocaleString()}`:'Price on request';p.className='tt-price'+(item.price?'':' inquire');
-      const sub=encodeURIComponent(`Inquiry: ${item.name}`);const bod=encodeURIComponent(`Hello,\n\nI'm interested in "${item.name}".\n\nIs it available?\n\nThank you!`);
-      const btn=document.getElementById('tt-btn');
-      if(!item.available){btn.textContent='This piece has sold';btn.style.pointerEvents='none';btn.style.opacity='0.5';btn.href='#';}
-      else{btn.textContent='Inquire About This Piece';btn.style.pointerEvents='';btn.style.opacity='';btn.href=`mailto:angelahaythorpe@gmail.com?subject=${sub}&body=${bod}`;}
-      positionTooltip(tooltip, hs, container);
-    };
-    hs.addEventListener('mouseenter',show);
-    hs.addEventListener('click',e=>{e.stopPropagation();if(activeId===item.id&&tooltip.classList.contains('visible')){tooltip.classList.remove('visible');hs.classList.remove('active');activeId=null;}else show();});
-    hs.addEventListener('mouseleave',e=>{if(!tooltip.contains(e.relatedTarget))setTimeout(()=>{if(!tooltip.matches(':hover')){tooltip.classList.remove('visible');hs.classList.remove('active');activeId=null;}},200);});
-  });
-  tooltip.addEventListener('mouseleave',()=>{tooltip.classList.remove('visible');document.querySelectorAll('#hero-scene .hotspot').forEach(h=>h.classList.remove('active'));activeId=null;});
-  container.addEventListener('click',e=>{if(!e.target.closest('.hotspot')&&!e.target.closest('.scene-tooltip')){tooltip.classList.remove('visible');document.querySelectorAll('#hero-scene .hotspot').forEach(h=>h.classList.remove('active'));activeId=null;}});
-}
-loadScene();
-</script>
 </body>
 </html>
