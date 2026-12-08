@@ -360,48 +360,47 @@
     .photo-band{height:420px;}
   }
 
-  /* ---------- NEWSLETTER ---------- */
-  .news{background:var(--paper);}
-  .news-head{max-width:32em; margin-bottom:32px;}
-  .news-head h2{font-size:2rem;}
-  .news-head p{color:var(--ink-soft); margin-top:14px;}
-  .news-row{
-    display:flex; gap:34px; flex-wrap:wrap; align-items:flex-start;
-  }
-  .news-subscribe{
-    flex:0 0 260px;
-    background:var(--paper-2);
-    border:1px solid #E4DAC4;
-    border-radius:12px;
-    padding:22px;
-  }
-  .news-subscribe .eyebrow{display:block; margin-bottom:10px;}
-  .news-subscribe p{font-size:0.92rem; color:var(--ink-soft); margin-bottom:16px;}
-  .news-posts{flex:1 1 340px;}
-  .post-item{
-    padding:16px 0;
+  /* ---------- UPDATES ---------- */
+  .updates{background:var(--paper);}
+  .updates-head{max-width:32em; margin-bottom:8px;}
+  .updates-head h2{font-size:2rem;}
+  .updates-head p{color:var(--ink-soft); margin-top:14px;}
+  .updates-list{max-width:40em; margin-top:34px;}
+  .update-entry{
+    padding:32px 0;
     border-bottom:1px solid #E4DAC4;
   }
-  .post-item:last-child{border-bottom:none;}
-  .post-item a{
-    font-family:'Fraunces', serif;
-    font-weight:500;
-    font-size:1.05rem;
-    color:var(--ink);
-    text-decoration:none;
-  }
-  .post-item a:hover{color:var(--brick);}
-  .post-item .date{
+  .update-entry:first-child{padding-top:0;}
+  .update-entry:last-child{border-bottom:none; padding-bottom:0;}
+  .update-entry .date{
     display:block;
     font-family:'IBM Plex Mono', monospace;
     font-size:0.72rem;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
     color:var(--brick);
-    margin-bottom:5px;
+    margin-bottom:10px;
   }
-  .post-empty{
-    font-size:0.92rem;
+  .update-entry h3{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:1.4rem;
+    margin-bottom:12px;
+    color:var(--ink);
+  }
+  .update-entry p{
+    font-size:1rem;
     color:var(--ink-soft);
+    max-width:36em;
+    margin-bottom:14px;
+  }
+  .update-entry p:last-of-type{margin-bottom:0;}
+  .update-entry .sign-off{
+    font-family:'Fraunces', serif;
     font-style:italic;
+    font-size:1rem;
+    color:var(--ink);
+    margin-top:18px;
   }
 
   /* ---------- CONTACT / FOOTER ---------- */
@@ -533,22 +532,21 @@
   </div>
 </section>
 
-<section class="news">
+<section class="updates">
   <div class="wrap">
-    <div class="news-head">
-      <span class="eyebrow">Stay connected</span>
-      <h2>Receive updates from Ange</h2>
-      <p>Short, plain notes from the field: what's happening at the Ellis Room, prayer needs, and stories from the block, sent straight to your inbox.</p>
+    <div class="updates-head">
+      <span class="eyebrow">From the field</span>
+      <h2>Notes from Ange</h2>
+      <p>Short, plain updates as the season unfolds, posted here every month or so. No sign-up needed, just check back.</p>
     </div>
-    <div class="news-row">
-      <div class="news-subscribe">
-        <span class="eyebrow">Newsletter</span>
-        <p>No spam, unsubscribe anytime.</p>
-        <a class="btn btn-primary" href="https://angela-ywam-newsletters.beehiiv.com/subscribe" target="_blank" rel="noopener" style="width:100%; text-align:center;">Subscribe</a>
-      </div>
-      <div class="news-posts" id="post-list">
-        <p class="post-empty">Loading latest updates&hellip;</p>
-      </div>
+    <div class="updates-list">
+      <article class="update-entry">
+        <span class="date">December 2026</span>
+        <h3>Packing up, and saying yes again</h3>
+        <p>After twenty years with YWAM, this return to San Francisco still feels like a first step. Thank you to everyone who has already given or pledged. It's putting real infrastructure underneath a ministry that's already changing lives among the Tenderloin's unhoused neighbors.</p>
+        <p>I'll post here as the season unfolds: what's happening at the Ellis Room, prayer needs, and stories from the block.</p>
+        <p class="sign-off">&mdash; Ange</p>
+      </article>
     </div>
   </div>
 </section>
@@ -684,11 +682,15 @@
 ------------------------------------------------------------------ */
 const TRACKER = {
   // Fallback numbers, used only if the live sheet can't be reached.
-  goal: 120000,
-  given: 0,
-  pledged: 0,
-  // Live Google Sheet: "Ange's Fundraising Site", Sheet1, columns goal/given/pledged.
-  SHEET_CSV_URL: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSyF1pZwloiS5JGYaBiDKFfAEt-F6yfJdpHOo1J8GFOZJVVWDQCPL2cZRmzvC0Tm6r71DPFJZmlFxQo/pub?output=csv"
+  // (Kept roughly in sync with the sheet by hand as a safety net.)
+  goal: 145000,
+  given: 72000,
+  pledged: 72000,
+  // Live Google Sheet: "Ange's Fundraising Site" (docs.google.com/spreadsheets/d/1i7VYuSb26Zniv7uexPiZIsPfO2kA2C_lLClKTddka8g).
+  // Uses the gviz/tq export, which works for any sheet shared as
+  // "Anyone with the link" (Viewer) without needing "Publish to web" --
+  // that avoids a CORS failure some browsers hit on the old /pub?output=csv link.
+  SHEET_CSV_URL: "https://docs.google.com/spreadsheets/d/1i7VYuSb26Zniv7uexPiZIsPfO2kA2C_lLClKTddka8g/gviz/tq?tqx=out:csv&gid=0"
 };
 
 function renderTracker(data){
@@ -716,22 +718,67 @@ function renderTracker(data){
   document.getElementById('stat-remaining').textContent = `$${Math.max(0, goal - given - pledged).toLocaleString()}`;
 }
 
+/* Minimal CSV parser: handles quoted fields with embedded commas,
+   which the gviz export can produce for names like "Smith, Jane". */
+function parseCSV(text){
+  const rows = [];
+  let row = [], field = '', inQuotes = false;
+  for(let i = 0; i < text.length; i++){
+    const c = text[i];
+    if(inQuotes){
+      if(c === '"'){
+        if(text[i+1] === '"'){ field += '"'; i++; }
+        else inQuotes = false;
+      } else field += c;
+    } else {
+      if(c === '"') inQuotes = true;
+      else if(c === ','){ row.push(field); field = ''; }
+      else if(c === '\n' || c === '\r'){
+        if(c === '\r' && text[i+1] === '\n') i++;
+        row.push(field); field = '';
+        rows.push(row); row = [];
+      } else field += c;
+    }
+  }
+  if(field.length || row.length){ row.push(field); rows.push(row); }
+  return rows.filter(r => r.some(c => c.trim() !== ''));
+}
+
+function toNumber(v){
+  return parseFloat(String(v || '').replace(/[^0-9.\-]/g, '')) || 0;
+}
+
+/* ---------------------------------------------------------------
+   The sheet has two kinds of rows:
+   - a summary row with "goal" and "given" filled in by hand
+   - one row per pledge, with "Who" / "How much" / "Status" (= "P")
+   "pledged" is computed by summing "How much" across every row
+   whose Status starts with "p", so Ange only ever has to add a row
+   when someone pledges rather than keep a running total herself.
+------------------------------------------------------------------ */
 async function loadTracker(){
   if(TRACKER.SHEET_CSV_URL){
     try{
       const res = await fetch(TRACKER.SHEET_CSV_URL);
       const csv = await res.text();
-      // Expects a sheet with headers: goal,given,pledged  (row 2 = values)
-      const rows = csv.trim().split('\n').map(r => r.split(','));
+      const rows = parseCSV(csv);
       const headers = rows[0].map(h => h.trim().toLowerCase());
-      const values = rows[1];
-      const record = {};
-      headers.forEach((h, i) => record[h] = parseFloat((values[i] || '0').replace(/[^0-9.]/g, '')) || 0);
-      renderTracker({
-        goal: record.goal || TRACKER.goal,
-        given: record.given || 0,
-        pledged: record.pledged || 0
-      });
+      const col = name => headers.indexOf(name);
+      const goalCol = col('goal'), givenCol = col('given'), pledgedCol = col('pledged'),
+            amountCol = col('how much'), statusCol = col('status');
+
+      let goal = TRACKER.goal, given = TRACKER.given, pledgedCell = 0, pledgedSum = 0;
+      for(let i = 1; i < rows.length; i++){
+        const r = rows[i];
+        if(goalCol > -1 && r[goalCol] && r[goalCol].trim() !== '') goal = toNumber(r[goalCol]);
+        if(givenCol > -1 && r[givenCol] && r[givenCol].trim() !== '') given = toNumber(r[givenCol]);
+        if(pledgedCol > -1 && r[pledgedCol] && r[pledgedCol].trim() !== '') pledgedCell = toNumber(r[pledgedCol]);
+        if(statusCol > -1 && amountCol > -1){
+          const status = (r[statusCol] || '').trim().toLowerCase();
+          if(status.startsWith('p')) pledgedSum += toNumber(r[amountCol]);
+        }
+      }
+      renderTracker({ goal, given, pledged: pledgedSum || pledgedCell });
       return;
     }catch(e){
       console.warn('Could not load live sheet data, using fallback numbers.', e);
@@ -838,42 +885,6 @@ loadTracker();
 
   renderAmounts();
 })();
-
-/* ---------------------------------------------------------------
-   NEWSLETTER — LATEST POSTS
-   ---------------------------------------------------------------
-   Pulls the latest posts from Ange's beehiiv RSS feed. beehiiv
-   publications expose a feed at /feed. If the fetch fails (e.g. no
-   posts published yet, or the browser blocks the cross-origin
-   request), this falls back to a friendly empty state — it never
-   breaks the page.
------------------------------------------------------------------- */
-const NEWSLETTER_FEED_URL = "https://angela-ywam-newsletters.beehiiv.com/feed";
-
-async function loadNewsletterPosts(){
-  const list = document.getElementById('post-list');
-  try{
-    const res = await fetch(NEWSLETTER_FEED_URL);
-    const xml = await res.text();
-    const doc = new DOMParser().parseFromString(xml, "text/xml");
-    const items = Array.from(doc.querySelectorAll('item')).slice(0, 4);
-    if(!items.length){ throw new Error('no items'); }
-    list.innerHTML = '';
-    items.forEach(item => {
-      const title = item.querySelector('title')?.textContent || 'Untitled update';
-      const link = item.querySelector('link')?.textContent || NEWSLETTER_FEED_URL.replace('/feed','');
-      const pubDate = item.querySelector('pubDate')?.textContent;
-      const dateStr = pubDate ? new Date(pubDate).toLocaleDateString(undefined, { month:'short', day:'numeric', year:'numeric' }) : '';
-      const row = document.createElement('div');
-      row.className = 'post-item';
-      row.innerHTML = `${dateStr ? `<span class="date">${dateStr}</span>` : ''}<a href="${link}" target="_blank" rel="noopener">${title}</a>`;
-      list.appendChild(row);
-    });
-  }catch(e){
-    list.innerHTML = '<p class="post-empty">No updates posted yet. Subscribe above to get the first one straight to your inbox.</p>';
-  }
-}
-loadNewsletterPosts();
 
 </script>
 
