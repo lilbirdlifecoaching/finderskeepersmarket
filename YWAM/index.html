@@ -685,7 +685,7 @@ const TRACKER = {
   // (Kept roughly in sync with the sheet by hand as a safety net.)
   goal: 145000,
   given: 72000,
-  pledged: 72000,
+  pledged: 0,
   // Live Google Sheet: "Ange's Fundraising Site" (docs.google.com/spreadsheets/d/1i7VYuSb26Zniv7uexPiZIsPfO2kA2C_lLClKTddka8g).
   // Uses the gviz/tq export, which works for any sheet shared as
   // "Anyone with the link" (Viewer) without needing "Publish to web" --
@@ -751,10 +751,16 @@ function toNumber(v){
 /* ---------------------------------------------------------------
    The sheet has two kinds of rows:
    - a summary row with "goal" and "given" filled in by hand
-   - one row per pledge, with "Who" / "How much" / "Status" (= "P")
-   "pledged" is computed by summing "How much" across every row
-   whose Status starts with "p", so Ange only ever has to add a row
-   when someone pledges rather than keep a running total herself.
+   - one row per pledge, with "Who" / "How much" / "Status"
+   "given" is a hand-kept running total of money actually received,
+   so once a pledge is paid it's already folded into that number.
+   "pledged" should only ever be money promised but NOT YET received
+   -- so it's computed by summing "How much" across rows whose
+   Status is exactly "P" / "Pledged" (still outstanding). The moment
+   a pledge is paid, change its Status to "G" / "Given" (anything
+   other than "P") and add the amount into the "given" cell -- that
+   keeps the tracker from double-counting it as both given AND
+   pledged.
 ------------------------------------------------------------------ */
 async function loadTracker(){
   if(TRACKER.SHEET_CSV_URL){
@@ -775,7 +781,11 @@ async function loadTracker(){
         if(pledgedCol > -1 && r[pledgedCol] && r[pledgedCol].trim() !== '') pledgedCell = toNumber(r[pledgedCol]);
         if(statusCol > -1 && amountCol > -1){
           const status = (r[statusCol] || '').trim().toLowerCase();
-          if(status.startsWith('p')) pledgedSum += toNumber(r[amountCol]);
+          // Only "p" / "pledged" counts as still outstanding. Anything
+          // else (blank, "g", "given", "paid"...) is assumed already
+          // folded into the hand-kept "given" total, so it's excluded
+          // here to avoid counting it twice.
+          if(status === 'p' || status === 'pledged') pledgedSum += toNumber(r[amountCol]);
         }
       }
       renderTracker({ goal, given, pledged: pledgedSum || pledgedCell });
